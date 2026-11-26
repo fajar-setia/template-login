@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;0,9..40,900&family=Syne:wght@700;800;900&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Core Design Tokens (extracted from existing Neo-Brutalist form) */
+    --background: #69c800;
+    --foreground: #0a0a0a;
+    --surface: #ffffff;
+    --surface-muted: #f4f4f0;
+    --primary: #9333ea;
+    --primary-hover: #7e22ce;
+    --secondary: #facc15;
+    --accent: #ff2a85;
+    --muted: #525252;
+    --border: #0a0a0a;
+    --shadow-color: #0a0a0a;
+    --dot-color: rgba(10, 10, 10, 0.22);
+
+    /* Legacy Neo-Brutalist aliases preserved for existing form */
+    --brutal-green: #65c400;
+    --brutal-bg: var(--background);
+    --brutal-purple: var(--primary);
+    --brutal-purple-hover: var(--primary-hover);
+    --brutal-pink: var(--accent);
+    --brutal-yellow: var(--secondary);
+    --brutal-dark: #0a0a0a;
+    --brutal-white: #ffffff;
+  }
+
+  .dark {
+    --background: #0f140a;
+    --foreground: #f5f5f0;
+    --surface: #181a15;
+    --surface-muted: #22251e;
+    --primary: #a855f7;
+    --primary-hover: #9333ea;
+    --secondary: #facc15;
+    --accent: #ff2a85;
+    --muted: #a3a39e;
+    --border: #2e3328;
+    --shadow-color: #000000;
+    --dot-color: rgba(132, 204, 22, 0.16);
+  }
+
+  body {
+    background-color: var(--background);
+    background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--foreground);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+@layer utilities {
+  /* Font Families */
+  .font-display { font-family: 'Syne', sans-serif; }
+  .font-mono-brutal { font-family: 'Space Grotesk', monospace; }
+
+  /* Hard Shadows */
+  .shadow-brutal-sm { box-shadow: 3px 3px 0px var(--shadow-color); }
+  .shadow-brutal { box-shadow: 5px 5px 0px var(--shadow-color); }
+  .shadow-brutal-lg { box-shadow: 8px 8px 0px var(--shadow-color); }
+
+  /* Interactive Brutal Button & Input */
+  .btn-brutal {
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .btn-brutal:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0px var(--shadow-color);
+  }
+  .btn-brutal:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px var(--shadow-color);
+  }
+  .btn-brutal:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 3px 3px 0px var(--shadow-color);
+  }
+
+  .input-brutal {
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .input-brutal:focus {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px var(--shadow-color);
+    outline: none;
+  }
+}
